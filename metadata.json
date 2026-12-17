@@ -1,0 +1,6 @@
+{
+  "name": "StudySprint",
+  "description": "Personal learning intelligence workspace for ambitious students to log study sessions, track subject confidence, meet weekly goals, and uncover learning patterns.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

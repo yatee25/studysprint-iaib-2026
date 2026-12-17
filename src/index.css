@@ -1,0 +1,364 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Syne", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-ink: #0B0A12;
+  --color-ink-surface: #131120;
+  --color-ink-elevated: #1B182E;
+  --color-violet: #8B5CF6;
+  --color-coral: #FF5470;
+  --color-orange: #FF7A3D;
+  --color-lavender: #C8B6FF;
+  --color-lime: #D8F078;
+  --color-ivory: #F5F1E8;
+}
+
+@layer base {
+  html {
+    background-color: #0B0A12;
+    color: #F5F1E8;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #0B0A12;
+    color: #F5F1E8;
+    letter-spacing: 0.01em;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #FF7A3D;
+    outline-offset: 2px;
+  }
+}
+
+/* Liquid-Glass Translucent Surfaces with Soft Top Specular Reflections */
+.liquid-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(27, 24, 46, 0.72) 0%,
+    rgba(16, 14, 28, 0.64) 100%
+  );
+  border: 1px solid rgba(200, 182, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 20px 50px -24px rgba(5, 4, 12, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.liquid-glass-strong {
+  background: linear-gradient(
+    150deg,
+    rgba(25, 22, 43, 0.88) 0%,
+    rgba(13, 12, 23, 0.86) 100%
+  );
+  border: 1px solid rgba(200, 182, 255, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 24px 64px -22px rgba(4, 3, 10, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.liquid-glass-coral {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 84, 112, 0.14) 0%,
+    rgba(22, 18, 36, 0.78) 65%
+  );
+  border: 1px solid rgba(255, 84, 112, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 196, 208, 0.2),
+    0 20px 48px -24px rgba(255, 84, 112, 0.22);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.liquid-glass-lime {
+  background: linear-gradient(
+    145deg,
+    rgba(216, 240, 120, 0.12) 0%,
+    rgba(18, 17, 32, 0.76) 65%
+  );
+  border: 1px solid rgba(216, 240, 120, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(235, 250, 180, 0.2),
+    0 20px 48px -24px rgba(216, 240, 120, 0.18);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Signature Liquid Hover Button (compositor-only shimmer + lift) */
+.liquid-btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(115deg, #FF7A3D 0%, #FF5470 55%, #FF8E53 100%);
+  color: #0B0A12;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 12px 30px -10px rgba(255, 100, 96, 0.55);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms ease;
+}
+
+.liquid-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.34) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.liquid-btn:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.52),
+    0 16px 36px -10px rgba(255, 84, 112, 0.65);
+}
+
+.liquid-btn:hover::after {
+  transform: translateX(120%);
+}
+
+.liquid-btn:active {
+  transform: translateY(0);
+}
+
+/* Iridescent Violet Secondary Liquid Action */
+.liquid-btn-violet {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(120deg, rgba(139, 92, 246, 0.24) 0%, rgba(200, 182, 255, 0.16) 100%);
+  border: 1px solid rgba(200, 182, 255, 0.38);
+  color: #F5F1E8;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease, background-color 180ms ease;
+}
+
+.liquid-btn-violet:hover {
+  transform: translateY(-1px);
+  border-color: rgba(200, 182, 255, 0.72);
+  background: linear-gradient(120deg, rgba(139, 92, 246, 0.36) 0%, rgba(200, 182, 255, 0.24) 100%);
+}
+
+/* Subtle fine dot/line observatory mesh */
+.liquid-mesh {
+  background-image: radial-gradient(rgba(200, 182, 255, 0.09) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Warm Ivory tactile notebook surface for Study Journal */
+.ivory-notebook {
+  background-color: #F5F1E8;
+  color: #14121E;
+  background-image: linear-gradient(
+    to bottom,
+    transparent 31px,
+    rgba(20, 18, 30, 0.075) 32px
+  );
+  background-size: 100% 32px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 24px 60px -24px rgba(0, 0, 0, 0.7);
+}
+
+/* Organic fluid morph & gentle float animations */
+@keyframes liquid-morph {
+  0%, 100% {
+    border-radius: 58% 42% 48% 52% / 44% 56% 44% 56%;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  33% {
+    border-radius: 44% 56% 62% 38% / 54% 40% 60% 46%;
+    transform: translate3d(6px, -8px, 0) rotate(6deg);
+  }
+  66% {
+    border-radius: 64% 36% 42% 58% / 48% 62% 38% 52%;
+    transform: translate3d(-5px, 6px, 0) rotate(-5deg);
+  }
+}
+
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes slow-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes celebratory-ripple {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+}
+
+@keyframes sound-wave-pulse {
+  0%, 100% {
+    height: 28%;
+    opacity: 0.55;
+  }
+  50% {
+    height: 100%;
+    opacity: 1;
+  }
+}
+
+@keyframes alarm-banner-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-liquid-morph {
+  animation: liquid-morph 14s ease-in-out infinite;
+}
+
+.animate-gentle-float {
+  animation: gentle-float 7s ease-in-out infinite;
+}
+
+.animate-slow-orbit {
+  animation: slow-orbit 32s linear infinite;
+}
+
+.animate-celebration {
+  animation: celebratory-ripple 1.6s cubic-bezier(0.16, 1, 0.3, 1) 1;
+}
+
+.sound-wave-bar {
+  height: 45%;
+  animation: sound-wave-pulse 0.85s ease-in-out infinite;
+  will-change: height, opacity;
+}
+
+.animate-alarm-banner {
+  animation: alarm-banner-enter 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Mobile GPU safety: lighten backdrop blur slightly on small viewports */
+@media (max-width: 767px) {
+  .liquid-glass,
+  .liquid-glass-strong,
+  .liquid-glass-coral,
+  .liquid-glass-lime {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+}
+
+/* Respect prefers-reduced-motion AND manual reduced-motion setting */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-liquid-morph,
+  .animate-gentle-float,
+  .animate-slow-orbit,
+  .animate-celebration,
+  .sound-wave-bar,
+  .animate-alarm-banner {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html[data-reduced-motion="true"] {
+  scroll-behavior: auto;
+}
+html[data-reduced-motion="true"] .animate-liquid-morph,
+html[data-reduced-motion="true"] .animate-gentle-float,
+html[data-reduced-motion="true"] .animate-slow-orbit,
+html[data-reduced-motion="true"] .animate-celebration,
+html[data-reduced-motion="true"] .sound-wave-bar,
+html[data-reduced-motion="true"] .animate-alarm-banner {
+  animation: none !important;
+}
+html[data-reduced-motion="true"] *,
+html[data-reduced-motion="true"] *::before,
+html[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* Custom date input icon visibility on deep ink */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.92) sepia(0.08) saturate(0.4);
+  cursor: pointer;
+}
+.ivory-date-input::-webkit-calendar-picker-indicator {
+  filter: none;
+  cursor: pointer;
+}
+
+/* Subtle liquid-glass scrollbar for floating sidebar & mobile navigation drawer */
+.sidebar-scroll {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(200, 182, 255, 0.24) transparent;
+}
+
+.sidebar-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 6px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(200, 182, 255, 0.22);
+  border-radius: 9999px;
+  transition: background-color 150ms ease;
+}
+
+.sidebar-scroll:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(200, 182, 255, 0.36);
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(200, 182, 255, 0.52);
+}
