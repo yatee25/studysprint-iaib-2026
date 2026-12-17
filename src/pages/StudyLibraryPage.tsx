@@ -167,8 +167,8 @@ export function StudyLibraryPage() {
             <p className="mt-1 text-xs leading-relaxed text-[#F5F1E8]/80">
               You can upload documents, extract text, and organise chapters right now. To run live
               AI summaries, flashcards, OCR, and Q&amp;A, add{' '}
-              <code className="font-mono text-[#C8B6FF]">GEMINI_API_KEY</code> in the environment
-              Secrets panel.
+              <code className="font-mono text-[#C8B6FF]">GEMINI_API_KEY</code> in your server
+              environment variables.
             </p>
           </div>
         </div>

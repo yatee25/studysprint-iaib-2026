@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { ArrowDown, ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import {
   motion,
   useMotionValueEvent,
@@ -15,7 +15,6 @@ import { ParallaxFloat, ViewportReveal } from '../components/ScrollReveal';
 const STORY_CHAPTERS = [
   {
     index: '01',
-    tag: 'CENTRAL LEDGER',
     accent: '#FF7A3D',
     title: 'Capture every focus sprint with zero friction.',
     body: 'Log subject, duration, date, and 1–5 confidence in seconds. Strict calendar validation protects your timeline while every dashboard metric, chart, and alert recalculates instantly from local browser storage.',
@@ -26,7 +25,6 @@ const STORY_CHAPTERS = [
   },
   {
     index: '02',
-    tag: 'LIVE OBSERVATORY',
     accent: '#C8B6FF',
     title: 'See your weakest subjects before exams arrive.',
     body: 'Rolling 7-calendar-day analytics isolate low-confidence subjects, measure daily cadence, and surface dynamic date-based alerts whenever a core subject sits unstudied for days.',
@@ -37,7 +35,6 @@ const STORY_CHAPTERS = [
   },
   {
     index: '03',
-    tag: 'MOMENTUM & CRAFT',
     accent: '#D8F078',
     title: 'Reflect on Warm Ivory pages and pace sustainably.',
     body: 'Pair analytical clarity with a tactile ivory study journal, healthy daily-capped quests, glossy achievement orbs, and an on-device Sprint Assistant grounded strictly in your saved sessions.',
@@ -159,12 +156,7 @@ export function LandingPage() {
             transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7 min-w-0 will-change-transform"
           >
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#C8B6FF]/25 bg-[#8B5CF6]/12 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#C8B6FF]">
-              <Sparkles className="h-3.5 w-3.5 text-[#D8F078]" />
-              <span>STUDYSPRINT · LIQUID LEARNING OBSERVATORY</span>
-            </div>
-
-            <h1 className="mt-6 font-display text-[clamp(2.15rem,4.3vw,3.85rem)] font-extrabold leading-[0.96] tracking-[-0.03em] text-[#F5F1E8]">
+            <h1 className="font-display text-[clamp(2.15rem,4.3vw,3.85rem)] font-extrabold leading-[0.96] tracking-[-0.03em] text-[#F5F1E8]">
               DESIGN YOUR{' '}
               <span
                 className="bg-clip-text text-transparent"
@@ -255,13 +247,7 @@ export function LandingPage() {
             />
 
             {/* Floating Bottom Capsule */}
-            <div className="liquid-glass rounded-full px-5 py-2.5 flex items-center gap-4 font-mono text-[11px] text-[#F5F1E8]/75">
-              <span className="text-[#C8B6FF] uppercase tracking-widest">
-                Fluid Core
-              </span>
-              <span aria-hidden="true" className="text-[#F5F1E8]/25">
-                /
-              </span>
+            <div className="liquid-glass rounded-full px-5 py-2.5 flex items-center font-mono text-[11px] text-[#F5F1E8]/75">
               <span className="tabular-nums text-[#F5F1E8]">
                 {sessions.length > 0
                   ? `${sessions.length} saved ${sessions.length === 1 ? 'session' : 'sessions'}`
@@ -269,17 +255,6 @@ export function LandingPage() {
               </span>
             </div>
           </motion.div>
-        </div>
-
-        {/* Continuous Scroll Cue */}
-        <div className="mt-10 lg:mt-14 flex items-center justify-between border-t border-white/10 pt-5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#F5F1E8]/50">
-          <span className="inline-flex items-center gap-2">
-            <ArrowDown className="h-3.5 w-3.5 text-[#FF7A3D]" />
-            Scroll to morph the observatory
-          </span>
-          <span className="hidden sm:inline text-[#C8B6FF]">
-            Violet · Coral · Orange · Lime
-          </span>
         </div>
       </section>
 
@@ -290,10 +265,7 @@ export function LandingPage() {
         className="relative z-10 mx-auto max-w-[1260px] px-5 sm:px-8 py-16 lg:py-24"
       >
         <ViewportReveal className="max-w-2xl mb-14">
-          <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#C8B6FF]">
-            Fluid Architecture · Scroll Experience
-          </p>
-          <h2 className="mt-3 font-display text-3xl sm:text-5xl font-extrabold leading-[1.02] tracking-tight text-[#F5F1E8]">
+          <h2 className="font-display text-3xl sm:text-5xl font-extrabold leading-[1.02] tracking-tight text-[#F5F1E8]">
             One living engine shaping every study decision.
           </h2>
         </ViewportReveal>
@@ -321,7 +293,7 @@ export function LandingPage() {
                           className="font-mono text-xs font-semibold uppercase tracking-[0.16em]"
                           style={{ color: chapter.accent }}
                         >
-                          {chapter.index} / {chapter.tag}
+                          {chapter.index}
                         </p>
                         <h3 className="mt-3 font-display text-2xl sm:text-3xl font-extrabold leading-tight text-[#F5F1E8]">
                           {chapter.title}
@@ -375,10 +347,9 @@ export function LandingPage() {
               </motion.div>
 
               <div className="relative z-10">
-                <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.14em]">
-                  <span className="text-[#F5F1E8]/60">LIVE MORPH STAGE</span>
+                <div className="flex items-center justify-end font-mono text-[11px] uppercase tracking-[0.14em]">
                   <span style={{ color: currentChapter.accent }}>
-                    {currentChapter.index} / {currentChapter.tag}
+                    {currentChapter.index}
                   </span>
                 </div>
 
@@ -403,8 +374,7 @@ export function LandingPage() {
 
                 {/* Scroll-linked Progress Bar */}
                 <div className="space-y-2.5">
-                  <div className="flex items-center justify-between font-mono text-[11px] text-[#F5F1E8]/70">
-                    <span>Transformation Progress</span>
+                  <div className="flex items-center justify-end font-mono text-[11px] text-[#F5F1E8]/70">
                     <span className="tabular-nums text-[#D8F078]">
                       Phase {activeStage + 1} of 3
                     </span>
@@ -449,10 +419,7 @@ export function LandingPage() {
         <ViewportReveal direction="scale">
           <div className="liquid-glass-coral rounded-[36px] p-8 sm:p-12 lg:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8 relative overflow-hidden">
             <div className="max-w-2xl">
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#D8F078]">
-                Ready When You Are · No Sign-Up Required
-              </p>
-              <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.02] tracking-tight text-[#F5F1E8]">
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.02] tracking-tight text-[#F5F1E8]">
                 Step inside StudySprint and turn study hours into clarity.
               </h2>
             </div>

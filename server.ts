@@ -159,7 +159,20 @@ STRICT GROUNDING RULES:
 
 async function startServer() {
   const app = express();
+  app.set('trust proxy', 1);
+  app.disable('x-powered-by');
   app.use(express.json({ limit: '16mb' }));
+
+  // --------------------------------------------------------------------------
+  // GET /api/health — Render / load balancer health check
+  // --------------------------------------------------------------------------
+  app.get('/api/health', (_req: Request, res: Response) => {
+    res.json({
+      ok: true,
+      status: 'ok',
+      service: 'studysprint',
+    });
+  });
 
   // --------------------------------------------------------------------------
   // GET /api/ai/status
@@ -1057,10 +1070,20 @@ ${params.cleanedSource.slice(0, 45000)}
     }
   });
 
+  // Ensure unknown /api/* routes return JSON 404 instead of falling through to SPA HTML
+  app.use('/api', (_req: Request, res: Response) => {
+    res.status(404).json({
+      code: 'NOT_FOUND',
+      error: 'API route not found.',
+    });
+  });
+
   // --------------------------------------------------------------------------
   // Vite Middleware (Dev) / Static Dist Serving (Prod)
   // --------------------------------------------------------------------------
-  const isProd = process.env.NODE_ENV === 'production';
+  const isProd =
+    process.env.NODE_ENV === 'production' ||
+    (process.env.NODE_ENV !== 'development' && process.env.RENDER === 'true');
   if (!isProd) {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
@@ -1070,10 +1093,16 @@ ${params.cleanedSource.slice(0, 45000)}
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(__dirname, 'dist');
-    app.use(express.static(distDir));
+    app.use(
+      express.static(distDir, {
+        index: false,
+        maxAge: '7d',
+      })
+    );
     app.get('*', (_req: Request, res: Response) => {
       const indexHtml = path.join(distDir, 'index.html');
       if (fs.existsSync(indexHtml)) {
+        res.setHeader('Cache-Control', 'no-cache');
         res.sendFile(indexHtml);
       } else {
         res.status(404).send('Build output not found. Run npm run build first.');
@@ -1081,9 +1110,20 @@ ${params.cleanedSource.slice(0, 45000)}
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
+  const server = app.listen(PORT, '0.0.0.0', () => {
     console.log(`StudySprint server running on http://0.0.0.0:${PORT}`);
   });
+
+  const shutdown = (signal: string) => {
+    console.log(`Received ${signal}, shutting down StudySprint server...`);
+    server.close(() => {
+      process.exit(0);
+    });
+    setTimeout(() => process.exit(0), 5000).unref();
+  };
+
+  process.on('SIGTERM', () => shutdown('SIGTERM'));
+  process.on('SIGINT', () => shutdown('SIGINT'));
 }
 
 startServer().catch((err) => {
